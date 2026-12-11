@@ -23,82 +23,87 @@
 </head>
 <body>
     <h1>CaptionSmith Privacy Policy</h1>
-    <p class="last-updated">Last Updated: January 4, 2026</p>
+    <p class="last-updated">Last updated: December 2026</p>
 
-    <h2>Introduction</h2>
-    <p>CaptionSmith ("we," "our," or "the app") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our iOS and macOS applications.</p>
+    <h2>Overview</h2>
+    <p>CaptionSmith ("the App", "we") is a photo captioning app for Mac, iPhone and iPad. This policy explains what the App sends where, what our own server keeps, and for how long. It applies to the App, to the CaptionSmith server the App talks to, and to this website.</p>
 
-    <h2>Information We Collect</h2>
-
-    <h3>Photos and Images</h3>
+    <h2>How your photos are captioned</h2>
+    <p>Where a photo goes depends on how you caption it:</p>
     <ul>
-        <li>CaptionSmith accesses photos you explicitly select for caption generation</li>
-        <li>Photos are processed temporarily to generate AI-powered captions</li>
-        <li>We do not store, upload, or retain copies of your photos on our servers</li>
-        <li>Photos are sent directly to third-party AI providers (see below) for processing and are subject to their privacy policies</li>
+        <li><strong>Free trial and subscriptions:</strong> the photo, your caption settings and any place name are sent to the CaptionSmith server, which runs on Cloudflare. The server passes them to Google's Gemini API, returns the caption to the App, and does not store the photo or the caption.</li>
+        <li><strong>Your own API key:</strong> the photo goes straight from your device to the provider you chose (Anthropic, OpenAI or Google). It does not pass through the CaptionSmith server.</li>
+        <li><strong>Local (Ollama), Mac only:</strong> the photo is sent to the Ollama app on your Mac and nothing leaves the Mac.</li>
+    </ul>
+    <p>Each AI provider handles what it receives under its own terms and privacy policy:</p>
+    <ul>
+        <li><a href="https://www.anthropic.com/privacy">Anthropic</a></li>
+        <li><a href="https://openai.com/policies/privacy-policy">OpenAI</a></li>
+        <li><a href="https://policies.google.com/privacy">Google</a></li>
     </ul>
 
-    <h3>API Keys (Power Users)</h3>
+    <h2>What the CaptionSmith server keeps</h2>
+    <p>To count free-trial and subscription captions, the App sends an install ID with each request to the CaptionSmith server.</p>
     <ul>
-        <li>If you choose to use your own API keys, they are stored securely in your device's Keychain</li>
-        <li>API keys are never transmitted to our servers</li>
-        <li>API keys are only used to authenticate with your chosen AI provider</li>
+        <li><strong>Install ID on a Mac:</strong> the Mac's hardware UUID, the same for every install on that Mac. If it cannot be read, a random ID is used instead.</li>
+        <li><strong>Install ID on iPhone and iPad:</strong> a random ID the App creates and keeps in your device's Keychain.</li>
+    </ul>
+    <p>The server stores these records:</p>
+    <ul>
+        <li><strong>Free-trial caption counters</strong> for each install ID, kept for 1 year.</li>
+        <li><strong>Monthly subscription caption counters and your plan</strong> for each install ID, kept for 35 days.</li>
+        <li><strong>Subscription purchase records</strong> from Apple (transaction ID, product, plan, status and renewal date), kept for up to 400 days, or 90 days after a subscription ends or is refunded.</li>
+        <li><strong>One-time purchase records</strong> from Apple (transaction ID, product and purchase date), kept for 10 years.</li>
+        <li><strong>Overall daily and monthly caption totals</strong> by platform, with no install ID, kept for 7 and 35 days.</li>
+    </ul>
+    <p>To check a purchase, the App sends the server the purchase information that Apple's StoreKit provides, and the server verifies it with Apple. We never see your name, Apple ID or payment details. The server's hosting provider, Cloudflare, may keep short technical logs of requests.</p>
+
+    <h2>What stays on your devices</h2>
+    <ul>
+        <li><strong>API keys:</strong> stored in your device's Keychain and sent only to the provider they belong to.</li>
+        <li><strong>iCloud sync:</strong> if iCloud is on for the App, your API keys (encrypted), templates, settings, saved people, export presets, agency profiles and usage records sync between your own devices through your iCloud account. We cannot read them.</li>
+        <li><strong>Captions and history:</strong> written into your exported files and kept in the App's history on your device.</li>
     </ul>
 
-    <h3>Usage Data</h3>
+    <h2>Photo library access on iPhone and iPad</h2>
+    <p>When you pick photos, the App asks for photo library access. It uses it only to look up the photos you selected, so that exports keep each photo's original filename and capture date and captions can mention where a photo was taken. If you decline, captioning still works and exports use generic names.</p>
+
+    <h2>Location</h2>
+    <p>If a photo carries GPS coordinates and the App's location setting is on, the App turns them into a place name using Apple's geocoding service. That place name can be included in what is sent for captioning, through any of the routes above.</p>
+
+    <h2>Lightroom Classic plugin (Mac)</h2>
+    <p>The plugin talks only to the CaptionSmith app on the same Mac, over a connection that is not reachable from your network. Captioning then follows the route you use in the App.</p>
+
+    <h2>Crash reports</h2>
+    <p>The App uses Firebase Crashlytics (Google) to collect crash reports. A report contains the device model, operating system version, App version and technical details of the crash, linked to a random installation ID that Crashlytics creates. It contains no photos, captions or API keys.</p>
+
+    <h2>This website</h2>
+    <p>captionsmithapp.com uses Plausible Analytics, which counts page visits without cookies and without identifying you.</p>
+
+    <h2>What we don't do</h2>
     <ul>
-        <li>We track the number of captions generated for subscription and trial limit purposes</li>
-        <li>This count is stored locally on your device</li>
+        <li>We don't sell or rent your data, and we don't use it for advertising.</li>
+        <li>We don't store your photos or captions on our server.</li>
+        <li>We share data only with the services named in this policy, or when the law requires it.</li>
     </ul>
 
-    <h3>Purchase Information</h3>
+    <h2>Your choices</h2>
     <ul>
-        <li>All purchases are processed through Apple's App Store</li>
-        <li>We do not collect or store payment information</li>
-        <li>Purchase status is verified through Apple's StoreKit framework</li>
+        <li>Use your own API key or Local (Ollama) to keep photos away from the CaptionSmith server.</li>
+        <li>Turn off the App's location setting to keep place names out of captions.</li>
+        <li>Change or remove photo library access in your device's Settings.</li>
+        <li>Delete your API keys in the App's Settings, and delete the App to remove its local data.</li>
+        <li>Server records expire on the schedule above. To ask for them to be deleted sooner, contact us.</li>
     </ul>
 
-    <h2>Third-Party AI Services</h2>
-    <p>CaptionSmith uses the following third-party AI services to generate captions. When you generate a caption, your selected photo is sent to one of these services:</p>
-    <ul>
-        <li><strong>Anthropic (Claude)</strong> - <a href="https://www.anthropic.com/privacy">Privacy Policy</a></li>
-        <li><strong>OpenAI</strong> - <a href="https://openai.com/privacy">Privacy Policy</a></li>
-        <li><strong>Google (Gemini)</strong> - <a href="https://policies.google.com/privacy">Privacy Policy</a></li>
-    </ul>
-    <p>Please review the privacy policies of these services to understand how they handle your data.</p>
+    <h2>Children</h2>
+    <p>The App is not directed at children under 13, and we do not knowingly collect information from them.</p>
 
-    <h2>Data Storage and Security</h2>
-    <ul>
-        <li>All sensitive data (API keys) is stored in the iOS/macOS Keychain, which provides hardware-level encryption</li>
-        <li>Caption history and preferences are stored locally on your device</li>
-        <li>We do not operate servers that store your personal data</li>
-    </ul>
-
-    <h2>Data Sharing</h2>
-    <p>We do not sell, trade, or otherwise transfer your personal information to third parties, except:</p>
-    <ul>
-        <li>To AI service providers as necessary to generate captions (as described above)</li>
-        <li>To comply with legal obligations if required by law</li>
-    </ul>
-
-    <h2>Your Rights</h2>
-    <ul>
-        <li>You can delete your API keys at any time in Settings</li>
-        <li>You can delete the app to remove all locally stored data</li>
-        <li>You can revoke photo library access in iOS/macOS Settings</li>
-    </ul>
-
-    <h2>Children's Privacy</h2>
-    <p>CaptionSmith is not intended for children under 13. We do not knowingly collect personal information from children under 13.</p>
-
-    <h2>Changes to This Policy</h2>
-    <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last Updated" date.</p>
+    <h2>Changes to this policy</h2>
+    <p>When this policy changes, we update it here and change the date at the top.</p>
 
     <h2>Contact Us</h2>
-    <p>If you have questions about this Privacy Policy, please contact us at:</p>
-    <ul>
-        <li>GitHub: <a href="https://github.com/adreddy1985/dng-caption-tool">github.com/adreddy1985/dng-caption-tool</a></li>
-    </ul>
+    <p>If you have questions about this Privacy Policy, use Contact &amp; Feedback on the <a href="https://www.captionsmithapp.com/support">CaptionSmith Support page</a>.</p>
 
     <hr style="margin-top: 40px;">
     <p style="color: #666; font-size: 14px;">This app uses Apple's Standard End User License Agreement (EULA): <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">View EULA</a></p>
